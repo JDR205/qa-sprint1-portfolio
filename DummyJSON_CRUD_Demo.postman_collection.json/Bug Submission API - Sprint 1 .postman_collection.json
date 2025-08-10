@@ -1,0 +1,244 @@
+{
+	"info": {
+		"_postman_id": "d88fd49c-2e92-41eb-9cf5-04da88487c12",
+		"name": "Bug Submission API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27784066"
+	},
+	"item": [
+		{
+			"name": "Positive",
+			"item": [
+				{
+					"name": "Create Bug (201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message\", function () {\r",
+									"    pm.expect(pm.response.json().message).to.eql(\"Bug created successfully\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Bug ID matches request\", function () {\r",
+									"    pm.expect(pm.response.json().id).to.eql(\"AQP-7\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"AQP-7\",\r\n  \"title\": \"Logout button not redirecting properly\",\r\n  \"description\": \"When the user clicks logout, they are not redirected to the login page but stay on the current page.\",\r\n  \"steps_to_reproduce\": [\r\n    \"Login to Swag Labs\",\r\n    \"Click the logout button\"\r\n  ],\r\n  \"expected_result\": \"User is redirected to the login page\",\r\n  \"actual_result\": \"User remains on the same page\",\r\n  \"severity\": \"Medium\",\r\n  \"priority\": \"P2\",\r\n  \"status\": \"Open\",\r\n  \"reported_by\": \"JD\",\r\n  \"reported_on\": \"2025-08-09\",\r\n  \"application_version\": \"1.0.0\",\r\n  \"environment\": {\r\n    \"os\": \"Windows 11 24H2 26100.4770\",\r\n    \"browser\": \"Chrome 138.0.7204.184\",\r\n    \"device\": \"Desktop\",\r\n    \"test_environment\": \"https://www.saucedemo.com/\"\r\n  },\r\n  \"linked_jira_ticket\": \"https://jdrogers91.atlassian.net/browse/AQP-7\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mock_base}}/bugs",
+							"host": [
+								"{{mock_base}}"
+							],
+							"path": [
+								"bugs"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Successful Bug Creation",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": \"AQP-7\",\r\n  \"title\": \"Logout button not redirecting properly\",\r\n  \"description\": \"When the user clicks logout, they are not redirected to the login page but stay on the current page.\",\r\n  \"steps_to_reproduce\": [\r\n    \"Login to Swag Labs\",\r\n    \"Click the logout button\"\r\n  ],\r\n  \"expected_result\": \"User is redirected to the login page\",\r\n  \"actual_result\": \"User remains on the same page\",\r\n  \"severity\": \"Medium\",\r\n  \"priority\": \"P2\",\r\n  \"status\": \"Open\",\r\n  \"reported_by\": \"JD\",\r\n  \"reported_on\": \"2025-08-09\",\r\n  \"application_version\": \"1.0.0\",\r\n  \"environment\": {\r\n    \"os\": \"Windows 11 24H2 26100.4770\",\r\n    \"browser\": \"Chrome 138.0.7204.184\",\r\n    \"device\": \"Desktop\",\r\n    \"test_environment\": \"https://www.saucedemo.com/\"\r\n  },\r\n  \"linked_jira_ticket\": \"https://jdrogers91.atlassian.net/browse/AQP-7\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{mock_base}}/bugs",
+									"host": [
+										"{{mock_base}}"
+									],
+									"path": [
+										"bugs"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": "{\r\n  \"id\": \"AQP-7\",\r\n  \"title\": \"Logout button not redirecting properly\",\r\n  \"description\": \"When the user clicks logout, they are not redirected to the login page but stay on the current page.\",\r\n  \"steps_to_reproduce\": [\r\n    \"Login to Swag Labs\",\r\n    \"Click the logout button\"\r\n  ],\r\n  \"expected_result\": \"User is redirected to the login page\",\r\n  \"actual_result\": \"User remains on the same page\",\r\n  \"severity\": \"Medium\",\r\n  \"priority\": \"P2\",\r\n  \"status\": \"Open\",\r\n  \"reported_by\": \"JD\",\r\n  \"reported_on\": \"2025-08-09\",\r\n  \"application_version\": \"1.0.0\",\r\n  \"environment\": {\r\n    \"os\": \"Windows 11 24H2 26100.4770\",\r\n    \"browser\": \"Chrome 138.0.7204.184\",\r\n    \"device\": \"Desktop\",\r\n    \"test_environment\": \"https://www.saucedemo.com/\"\r\n  },\r\n  \"linked_jira_ticket\": \"https://jdrogers91.atlassian.net/browse/AQP-7\",\r\n  \"message\": \"Bug created successfully\"\r\n}\r\n"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Negative",
+			"item": [
+				{
+					"name": "Negative Bug Creation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status is 422\", () => {\r",
+									"    pm.response.to.have.status(422);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Mentions severity\", () => {\r",
+									"    pm.expect(pm.response.json().error).to.match(/severity/i);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "x-mock-response-name",
+								"value": "422 Invalid Severity",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Invalid severity check\",\r\n    \"description\": \"Testing with unsupported severity value\",\r\n    \"severity\": \"Extreme\",\r\n    \"priority\": \"P2\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{mock_base}}/bugs",
+							"host": [
+								"{{mock_base}}"
+							],
+							"path": [
+								"bugs"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "400 Missing Title",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": \"AQP-7\",\r\n  \"title\": \"Logout button not redirecting properly\",\r\n  \"description\": \"When the user clicks logout, they are not redirected to the login page but stay on the current page.\",\r\n  \"steps_to_reproduce\": [\r\n    \"Login to Swag Labs\",\r\n    \"Click the logout button\"\r\n  ],\r\n  \"expected_result\": \"User is redirected to the login page\",\r\n  \"actual_result\": \"User remains on the same page\",\r\n  \"severity\": \"Medium\",\r\n  \"priority\": \"P2\",\r\n  \"status\": \"Open\",\r\n  \"reported_by\": \"JD\",\r\n  \"reported_on\": \"2025-08-09\",\r\n  \"application_version\": \"1.0.0\",\r\n  \"environment\": {\r\n    \"os\": \"Windows 11 24H2 26100.4770\",\r\n    \"browser\": \"Chrome 138.0.7204.184\",\r\n    \"device\": \"Desktop\",\r\n    \"test_environment\": \"https://www.saucedemo.com/\"\r\n  },\r\n  \"linked_jira_ticket\": \"https://jdrogers91.atlassian.net/browse/AQP-7\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{mock_base}}/bugs",
+									"host": [
+										"{{mock_base}}"
+									],
+									"path": [
+										"bugs"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": "{\r\n  \"error\": \"title is required\"\r\n}\r\n"
+						},
+						{
+							"name": "422 Invalid Severity",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": \"AQP-7\",\r\n  \"title\": \"Logout button not redirecting properly\",\r\n  \"description\": \"When the user clicks logout, they are not redirected to the login page but stay on the current page.\",\r\n  \"steps_to_reproduce\": [\r\n    \"Login to Swag Labs\",\r\n    \"Click the logout button\"\r\n  ],\r\n  \"expected_result\": \"User is redirected to the login page\",\r\n  \"actual_result\": \"User remains on the same page\",\r\n  \"severity\": \"Medium\",\r\n  \"priority\": \"P2\",\r\n  \"status\": \"Open\",\r\n  \"reported_by\": \"JD\",\r\n  \"reported_on\": \"2025-08-09\",\r\n  \"application_version\": \"1.0.0\",\r\n  \"environment\": {\r\n    \"os\": \"Windows 11 24H2 26100.4770\",\r\n    \"browser\": \"Chrome 138.0.7204.184\",\r\n    \"device\": \"Desktop\",\r\n    \"test_environment\": \"https://www.saucedemo.com/\"\r\n  },\r\n  \"linked_jira_ticket\": \"https://jdrogers91.atlassian.net/browse/AQP-7\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{mock_base}}/bugs",
+									"host": [
+										"{{mock_base}}"
+									],
+									"path": [
+										"bugs"
+									]
+								}
+							},
+							"status": "Unprocessable Content",
+							"code": 422,
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": "{ \"error\": \"severity must be one of: Low, Medium, High, Critical, P0, P1, P2\" }\r\n"
+						}
+					]
+				}
+			]
+		}
+	]
+}

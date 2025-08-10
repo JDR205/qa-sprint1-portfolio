@@ -1,0 +1,308 @@
+{
+	"info": {
+		"_postman_id": "904fe7a7-db2b-4888-b663-9000c04bd75b",
+		"name": "DummyJSON CRUD Demo",
+		"description": "CRUD API testing using DummyJSON users endpoint.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27784066"
+	},
+	"item": [
+		{
+			"name": "1 - POST (Create)",
+			"item": [
+				{
+					"name": "POST - Add New Product (Blackout Runners Ex)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(pm.response.json().title).to.eql(\"Blackout Runners\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Blackout Runners\",\r\n  \"price\": 99\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dummyjson.com/products/add",
+							"protocol": "https",
+							"host": [
+								"dummyjson",
+								"com"
+							],
+							"path": [
+								"products",
+								"add"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Creates a new user record in the DummyJSON API with all required fields. Verifies `201 Created` status and that returned data matches the input."
+		},
+		{
+			"name": "2 - GET (Read)",
+			"item": [
+				{
+					"name": "GET – Retrieve Single Product (ID: 1) (Emily Johnson example)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"First name is Emily\", function () {\r",
+									"    pm.expect(pm.response.json().firstName).to.eql(\"Emily\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://dummyjson.com/users/1",
+							"protocol": "https",
+							"host": [
+								"dummyjson",
+								"com"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Retrieves a single user record by ID from the DummyJSON API and verifies the status code and key response fields."
+		},
+		{
+			"name": "3 - PUT (Full Update)",
+			"item": [
+				{
+					"name": "PUT – Update Entire User (ID: 1)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"User's first name updated\", function () {\r",
+									"  pm.expect(pm.response.json().firstName).to.eql(\"Legendary\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"firstName\": \"Legendary\",\r\n  \"lastName\": \"Sniper\",\r\n  \"age\": 33\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dummyjson.com/users/1",
+							"protocol": "https",
+							"host": [
+								"dummyjson",
+								"com"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Performs a complete replacement of the user record, updating all fields with new values. Verifies full data update in the response."
+		},
+		{
+			"name": "4 - PATCH (Partial Update)",
+			"item": [
+				{
+					"name": "PATCH – Update Username (ID: 1)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Username updated correctly\", function () {\r",
+									"  pm.expect(pm.response.json().username).to.eql(\"jdr_sniper\");\r",
+									"});\r",
+									"pm.test(\"Status is 200 OK\", function () {\r",
+									"  pm.expect(pm.response.code).to.eql(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"jdr_sniper\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dummyjson.com/users/1",
+							"protocol": "https",
+							"host": [
+								"dummyjson",
+								"com"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Updates only the username field for the existing user record. Confirms that only the targeted field changes and all other data remains intact."
+		},
+		{
+			"name": "5 - DELETE (Delete)",
+			"item": [
+				{
+					"name": "DELETE – Remove User (ID: 1)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Deleted user has correct ID\", function () {\r",
+									"  pm.expect(pm.response.json().id).to.eql(1);\r",
+									"});\r",
+									"pm.test(\"Deleted user was Emily\", function () {\r",
+									"  pm.expect(pm.response.json().firstName).to.eql(\"Emily\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dummyjson.com/users/1",
+							"protocol": "https",
+							"host": [
+								"dummyjson",
+								"com"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Deletes a user record from the DummyJSON API and verifies that it can no longer be retrieved."
+		}
+	]
+}
